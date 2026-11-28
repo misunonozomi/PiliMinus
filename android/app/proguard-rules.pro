@@ -1,2 +1,2 @@
--keep class com.example.piliplus.AndroidHelper { public *; }
--keep class com.example.piliplus.AndroidHelper$ToDart { public *; }
+-keep class com.nozomi.piliminus.AndroidHelper { public *; }
+-keep class com.nozomi.piliminus.AndroidHelper$ToDart { public *; }

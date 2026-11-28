@@ -1,7 +1,7 @@
-package com.example.piliplus;
+package com.nozomi.piliminus;
 
-import static com.example.piliplus.MediaHelper.getCustomRemoteAction;
-import static com.example.piliplus.MediaHelper.getRemoteAction;
+import static com.nozomi.piliminus.MediaHelper.getCustomRemoteAction;
+import static com.nozomi.piliminus.MediaHelper.getRemoteAction;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
