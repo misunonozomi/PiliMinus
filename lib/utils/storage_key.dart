@@ -163,6 +163,8 @@ abstract final class SettingBoxKey {
       enableEmoteTooltip = 'enableEmoteTooltip',
       mineTabs = 'mineTabs',
       buvid = 'buvid',
+      fpLocal = 'fpLocal',
+      fpLocalBuvid = 'fpLocalBuvid',
       blockAtOnlyReply = 'blockAtOnlyReply',
       blockReplyAtCount = 'blockReplyAtCount',
       filterIntro = 'filterIntro',

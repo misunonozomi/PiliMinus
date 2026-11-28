@@ -21,7 +21,8 @@ class RcmdVideoItemAppModel extends BaseRcmdVideoItemModel {
     duration = json['player_args']?['duration'] ?? 0;
     //duration = json['cover_right_text'];
     title = json['title'];
-    goto = json['card_goto'];
+    final cardGoto = json['card_goto'];
+    goto = cardGoto == 'inline_av_v2' ? 'av' : cardGoto;
     owner = RcmdOwner.fromJson(json, goto);
     rcmdReason = json['rcmd_reason'];
     if (rcmdReason == '竖屏') rcmdReason = null;
@@ -37,7 +38,7 @@ class RcmdVideoItemAppModel extends BaseRcmdVideoItemModel {
     // 如果是，就无需再显示推荐原因，交由view统一处理即可
     if (isFollowed) rcmdReason = null;
 
-    param = int.parse(json['param']);
+    param = parseIntOrNull(json['param']) ?? aid;
     uri = json['uri'];
     talkBack = json['talk_back'];
 

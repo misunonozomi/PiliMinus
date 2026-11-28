@@ -106,6 +106,7 @@ void main() async {
   await Future.wait([
     _initDownPath(),
     _initTmpPath(),
+    DeviceUtils.initDeviceInfo(),
     CacheManager.ensureInitialized(),
     ?FontUtils.init(),
   ]);

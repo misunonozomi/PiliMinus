@@ -36,6 +36,7 @@ import 'package:PiliPlus/plugin/pl_player/models/play_repeat.dart';
 import 'package:PiliPlus/utils/device_utils.dart';
 import 'package:PiliPlus/utils/extension/iterable_ext.dart';
 import 'package:PiliPlus/utils/global_data.dart';
+import 'package:PiliPlus/utils/id_utils.dart';
 import 'package:PiliPlus/utils/login_utils.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
@@ -973,6 +974,24 @@ abstract final class Pref {
       GStorage.setting.put(SettingBoxKey.buvid, value);
     }
 
+    return value;
+  }
+
+  static String getFpLocal(String buvid) {
+    final storedBuvid = _setting.get(SettingBoxKey.fpLocalBuvid);
+    final storedFp = _setting.get(SettingBoxKey.fpLocal);
+    if (storedBuvid == buvid && storedFp is String && storedFp.length == 64) {
+      return storedFp;
+    }
+
+    final value = IdUtils.genFpLocal(
+      buvid,
+      model: DeviceUtils.deviceModel,
+      band: DeviceUtils.deviceBand,
+    );
+    _setting
+      ..put(SettingBoxKey.fpLocal, value)
+      ..put(SettingBoxKey.fpLocalBuvid, buvid);
     return value;
   }
 
